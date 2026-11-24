@@ -1,4 +1,10 @@
 function updateshit
+    set -l diff (chezmoi diff); or return 1
+    if test (count $diff) -gt 0
+        echo "There has to be no active chezmoi diff."
+        return 1
+    end
+
     if status is-interactive
         sudo -v; or return 1
     end
