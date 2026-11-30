@@ -9,6 +9,8 @@ function updateshit
 
     pi update; or return
     pi update --extensions; or return
+
+		# pi needs to be run to regenerate the settings.json file.
     pi --print --no-tools --no-session --thinking low "Reply with OK."; or return
 
     chezmoi add ~/.pi/agent/settings.json; or return
