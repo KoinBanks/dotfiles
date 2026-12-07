@@ -8,8 +8,6 @@ return {
 			patterns = {
 				"!^node_modules",
 				"package.json",
-				"tsconfig.json",
-				"jsconfig.json",
 				".git",
 			},
 		})

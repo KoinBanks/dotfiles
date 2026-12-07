@@ -97,11 +97,16 @@ return {
 					"javascript",
 					"javascriptreact",
 				},
-				root_markers = {
-					"tsconfig.json",
-					"jsconfig.json",
-					"package.json",
-				},
+				root_dir = function(bufnr, on_dir)
+					local root_markers = {
+						"package.json",
+						"bunfig.toml",
+					}
+
+					local project_root = vim.fs.root(bufnr, root_markers)
+
+					on_dir(project_root or vim.fn.getcwd())
+				end,
 			})
 
 			vim.lsp.enable("tsrs")
