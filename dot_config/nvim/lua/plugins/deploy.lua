@@ -83,47 +83,23 @@ return {
 			hosts = {
 				{
 					address = "wstudio-ref.mstep",
-					label = "WS REF DEV",
+					label = "wstudio-ref.mstep",
 				},
-				{
-					address = "ims@46.224.9.12",
-					label = "Hetzner Weather Studio DEV",
-					rewrite = function(context)
-						local changed_path = context.destination:gsub(
-							"/opt/ims/tomcat/webapps/ims",
-							"/home/ims/web-deploy"
-						)
-
-						context.destination = changed_path
-					end,
-				},
+				-- {
+				-- 	address = "ims@46.224.9.12",
+				-- 	label = "Hetzner Weather Studio DEV",
+				-- 	rewrite = function(context)
+				-- 		local changed_path = context.destination:gsub(
+				-- 			"/opt/ims/tomcat/webapps/ims",
+				-- 			"/home/ims/web-deploy"
+				-- 		)
+				--
+				-- 		context.destination = changed_path
+				-- 	end,
+				-- },
 				{
 					address = "10.111.8.26",
 					label = "Bosna 1025 DEV",
-				},
-				{
-					address = "10.111.10.71",
-					label = "Moldova 1364 DEV",
-				},
-				{
-					address = "10.201.109.164",
-					label = "Moldova 1364 PROD",
-				},
-				{
-					address = "172.18.2.24",
-					label = "SHMU DEV",
-				},
-				{
-					address = "172.18.1.235",
-					label = "Bosna 1025 PROD",
-				},
-				{
-					address = "10.111.9.231",
-					label = "Sakhalin 1309 DEV",
-				},
-				{
-					address = "192.168.111.220",
-					label = "Kocka",
 				},
 				{
 					address = "10.111.2.42",
@@ -132,14 +108,6 @@ return {
 				{
 					address = "192.168.151.90",
 					label = "IMSASAN 991 PROD",
-				},
-				{
-					address = "awos-dev.mstep",
-					label = "awos dev",
-				},
-				{
-					address = "139.129.22.177:9090",
-					label = "china prod",
 				},
 			},
 		})
