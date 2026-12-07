@@ -1,12 +1,23 @@
+import { readFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-export function filterCwdAgentsFiles<T extends { path: string }>(files: T[], cwd: string): T[] {
+export function orderCwdContextFiles<T extends { path: string }>(files: T[], cwd: string, personalFile?: T): T[] {
 	const cwdAgentsFile = resolve(cwd, "AGENTS.md");
+	const cwdPersonalFile = resolve(cwd, "PERSONAL.md");
 	// ponytail: Normalize paths without resolving symlinks; use realpathSync if Pi reports physical aliases.
-	return files.filter(
-		(file) => basename(file.path) !== "AGENTS.md" || resolve(cwd, file.path) === cwdAgentsFile,
+	const filtered = files.filter(
+		(file) =>
+			(basename(file.path) !== "AGENTS.md" || resolve(cwd, file.path) === cwdAgentsFile) &&
+			(!personalFile || resolve(cwd, file.path) !== cwdPersonalFile),
 	);
+
+	if (personalFile) {
+		const agentsIndex = filtered.findIndex((file) => resolve(cwd, file.path) === cwdAgentsFile);
+		filtered.splice(agentsIndex < 0 ? filtered.length : agentsIndex + 1, 0, personalFile);
+	}
+
+	return filtered;
 }
 
 export default function (pi: ExtensionAPI) {
@@ -46,9 +57,19 @@ export default function (pi: ExtensionAPI) {
 	});
 
 	pi.on("before_agent_start", (event, ctx) => {
-		event.systemPromptOptions.contextFiles = filterCwdAgentsFiles(
+		const personalPath = resolve(ctx.cwd, "PERSONAL.md");
+
+		let personalFile: { path: string; content: string } | undefined;
+
+		try {
+			personalFile = { path: personalPath, content: readFileSync(personalPath, "utf8") };
+		} catch (error) {
+		}
+
+		event.systemPromptOptions.contextFiles = orderCwdContextFiles(
 			event.systemPromptOptions.contextFiles ?? [],
 			ctx.cwd,
+			personalFile,
 		);
 	});
 }
