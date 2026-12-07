@@ -24,5 +24,5 @@ function updateshit
     end
 
     brew update; or return
-    brew upgrade; or return
+    yes | brew upgrade; or return
 end
