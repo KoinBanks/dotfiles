@@ -253,7 +253,7 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 		table.insert(args, "--append-system-prompt")
 		table.insert(
 			args,
-			"Work solely on the mentioned lines, do not read additional context"
+			"Work solely on the mentioned lines, do not read additional context."
 		)
 	end
 	table.insert(args, prompt)
