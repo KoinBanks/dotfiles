@@ -1,4 +1,4 @@
-function wsdev2
+function wsdev
     set -l build_command "bun --cwd=/home/patrik/develop/repos/mis/sw/ims/ims4/Web/src/main/webapp/build2 \
         build.ts --dts --watch"
     if contains -- --deploy $argv
