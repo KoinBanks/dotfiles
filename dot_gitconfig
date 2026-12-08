@@ -13,6 +13,8 @@
 	conflictStyle = zdiff3
 [fetch]
 	prune = true
+[push]
+	autoSetupRemote = true
 [pull]
   rebase = true
 [blame]
