@@ -239,7 +239,7 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 		local diagnostics = #messages > 0 and table.concat(messages, "\n")
 			or "(none)"
 		prompt = prompt
-			.. "\n\nDiagnostics for the selected range:\n"
+			.. "\n\nLSP diagnostics for the selected range:\n"
 			.. diagnostics
 	end
 
