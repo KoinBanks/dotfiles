@@ -191,7 +191,8 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 		["-x"] = "xhigh",
 		["-max"] = "max",
 	}
-	local effort, sole, include_diagnostics = "high", false, false
+	local effort, sole, include_diagnostics, include_clipboard =
+		"high", false, false, false
 	query = query:gsub("^%s+", "")
 
 	-- ponytail: Parse recognized flags only at the start; move to explicit option syntax if flags need to follow the query.
@@ -203,6 +204,8 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 			sole = true
 		elseif flag == "-d" then
 			include_diagnostics = true
+		elseif flag == "-c" then
+			include_clipboard = true
 		else
 			break
 		end
@@ -226,6 +229,14 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 		file,
 		query
 	)
+
+	if include_clipboard then
+		local clipboard_content = vim.fn.getreg("+")
+		if clipboard_content and clipboard_content ~= "" then
+			prompt = prompt .. "\n\nAdditional context:\n" .. clipboard_content
+		end
+	end
+
 	if include_diagnostics then
 		local messages = {}
 		for _, diagnostic in ipairs(vim.diagnostic.get(0)) do
