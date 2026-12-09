@@ -1,5 +1,6 @@
 - When asked conceptual, general or explanatory question, just answer without reading anything in the workdir.
-- Always work on the current working tree - do not read `git` history.
+- Always work on the current working tree - do not read `git` history unless needed.
 - Do not read anything inside `node_modules`, except Pi’s own documentation.
 - You are running inside WSL.
 - I use `fish` shell.
+- Call `powershell.exe -NoProfile -Command Get-Clipboard` to get current clipboard content.
