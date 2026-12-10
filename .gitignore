@@ -1,2 +1,4 @@
 .tasks
+.agents/skills
 pi-session*
+skills-lock.json
