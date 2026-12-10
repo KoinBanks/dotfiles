@@ -28,8 +28,15 @@ function mytasks
             set -l real_id (mytasks get "$argv[2]" --id)
             set -l query '.description // ""'
             if contains -- --comments $argv
-                set query '([.description // "", (["## Comments", (.journals[]? | select(.notes != null and .notes != "") | "### \(.user.name // "Unknown") — \(.created_on // "unknown date")\n\n\(.notes)")] | if length > 1 then join("\n\n") else "" end)] | map(select(. != "")) | join("\n\n"))'
-                redmine issues get "$real_id" --journals -q "$query"
+                set query '([.description // "", (["## Comments", (.journals[]? | select(.notes != null and .notes != "") | "@@MYTASKS_COMMENT_HEADER@@### \(.user.name // "Unknown") — \(.created_on // "unknown date")\n\n\(.notes)")] | if length > 1 then join("\n\n") else "" end)] | map(select(. != "")) | join("\n\n"))'
+                redmine issues get "$real_id" --journals -q "$query" | while read -l line
+                    if string match -q '@@MYTASKS_COMMENT_HEADER@@*' -- "$line"
+                        set line (string replace '@@MYTASKS_COMMENT_HEADER@@' '' -- "$line")
+                        printf '%s%s%s\n' (set_color --bold cyan) "$line" (set_color normal)
+                    else
+                        printf '%s\n' "$line"
+                    end
+                end
             else
                 redmine issues get "$real_id" -q "$query"
             end
