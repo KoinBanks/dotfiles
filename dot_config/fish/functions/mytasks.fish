@@ -22,11 +22,17 @@ function mytasks
             end
         case show
             if test (count $argv) -lt 2
-                echo 'Usage: mytasks show <id>' >&2
+                echo 'Usage: mytasks show <id> [--comments]' >&2
                 return 2
             end
             set -l real_id (mytasks get "$argv[2]" --id)
-            redmine issues get "$real_id" -q '.description // ""'
+            set -l query '.description // ""'
+            if contains -- --comments $argv
+                set query '([.description // "", (["## Comments", (.journals[]? | select(.notes != null and .notes != "") | "### \(.user.name // "Unknown") — \(.created_on // "unknown date")\n\n\(.notes)")] | if length > 1 then join("\n\n") else "" end)] | map(select(. != "")) | join("\n\n"))'
+                redmine issues get "$real_id" --journals -q "$query"
+            else
+                redmine issues get "$real_id" -q "$query"
+            end
         case browse
             redmine issues browse --assignee me --status open
         case '*'
