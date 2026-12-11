@@ -3,6 +3,7 @@
   "lastChangelogVersion": "1.9.1",
   "defaultProvider": "github-copilot",
   "defaultModel": "gpt-6-luna",
+	"defaultTools": ["+codemode"],
   "defaultThinkingLevel": "high",
   "editorPaddingX": 1,
   "theme": "system",
