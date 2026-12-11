@@ -26,6 +26,7 @@ function its
                 return 2
             end
             set -l real_id (its get "$argv[2]" --id)
+            set -g its_last_task_id "$real_id"
             set -l query '.description // ""'
             if contains -- --comments $argv
                 set query '([.description // "", (["## Comments", (.journals[]? | select(.notes != null and .notes != "") | "@@ITS_COMMENT_HEADER@@### \(.user.name // "Unknown") — \(.created_on // "unknown date")\n\n\(.notes)")] | if length > 1 then join("\n\n") else "" end)] | map(select(. != "")) | join("\n\n"))'
@@ -40,10 +41,24 @@ function its
             else
                 redmine issues get "$real_id" -q "$query"
             end
+        case open
+            set -l task_id "$argv[2]"
+            if test (count $argv) -lt 2
+                set task_id "$its_last_task_id"
+                if test -z "$task_id"
+                    echo 'No issue shown yet; use its show <id> first' >&2
+                    return 1
+                end
+            end
+            if not string match -rq '^[0-9]+$' -- "$task_id"
+                echo 'Usage: its open [taskid]' >&2
+                return 2
+            end
+            wslview "https://its.microstep-mis.com/issues/$task_id"
         case browse
             redmine issues browse --assignee me --status open
         case '*'
-            echo 'Usage: its <list|get|show|browse>' >&2
+            echo 'Usage: its <list|get|show|open|browse>' >&2
             return 2
     end
 end
