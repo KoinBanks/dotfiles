@@ -3,5 +3,5 @@
 - You are running inside WSL.
 - I use `fish` shell.
 - I use `chezmoi` for dotfiles.
-- Call `fish -c 'its show <taskid> --comments'` to load mentioned redmine task if needed.
+- Call `fish -c 'its show <taskid> --comments'` to load mentioned redmine task if needed (with comments).
 - Call `powershell.exe -NoProfile -Command Get-Clipboard` to get current clipboard content.
