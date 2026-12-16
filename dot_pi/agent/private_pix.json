@@ -1,7 +1,7 @@
 {
   "$version": 1,
   "optimizer": {
-    "caveman": "lite",
+    "caveman": "micro",
     "rtk": "off",
     "ponytail": "lite"
   }
