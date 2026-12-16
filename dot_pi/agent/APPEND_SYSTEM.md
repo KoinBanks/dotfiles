@@ -2,7 +2,7 @@
 - Always work on the current working tree - do not read `git` history unless needed.
 - You are running inside WSL.
 - Don’t search or read node_modules. Exclude it from file searches unless I explicitly ask.
-- Prefer more, smaller edits with edit tool as opposed to one big edit.
+- Prefer multiple smaller edits with edit tool as opposed to one big edit.
 - I use `fish` shell.
 - I use `chezmoi` for dotfiles.
 - Call `fish -c 'its show <taskid> --comments'` to load mentioned redmine task if needed (with comments).
