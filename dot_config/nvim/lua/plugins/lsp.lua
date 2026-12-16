@@ -57,6 +57,7 @@ return {
 					"fish_lsp",
 					"stylua",
 					"jsonls",
+					-- "tsrs",
 					-- "vtsls",
 				},
 			})
@@ -90,26 +91,39 @@ return {
 			})
 
 			vim.lsp.config("tsrs", {
-				cmd = { "tsrs", "--lsp", "-stdio" },
-				filetypes = {
-					"typescript",
-					"typescriptreact",
-					"javascript",
-					"javascriptreact",
+				settings = {
+					javascript = {
+						suggest = {
+							names = false,
+							autoImports = false,
+						},
+					},
 				},
-				root_dir = function(bufnr, on_dir)
-					local root_markers = {
-						"package.json",
-						"bunfig.toml",
-					}
-
-					local project_root = vim.fs.root(bufnr, root_markers)
-
-					on_dir(project_root or vim.fn.getcwd())
-				end,
 			})
 
 			vim.lsp.enable("tsrs")
+
+			-- vim.lsp.config("tsrs", {
+			-- 	cmd = { "tsrs", "--lsp", "-stdio" },
+			-- 	filetypes = {
+			-- 		"typescript",
+			-- 		"typescriptreact",
+			-- 		"javascript",
+			-- 		"javascriptreact",
+			-- 	},
+			-- 	root_dir = function(bufnr, on_dir)
+			-- 		local root_markers = {
+			-- 			"package.json",
+			-- 			"bunfig.toml",
+			-- 		}
+			--
+			-- 		local project_root = vim.fs.root(bufnr, root_markers)
+			--
+			-- 		on_dir(project_root or vim.fn.getcwd())
+			-- 	end,
+			-- })
+			--
+			-- vim.lsp.enable("tsrs")
 
 			-- local ts_filetypes = {
 			-- 	"typescript",
