@@ -207,8 +207,8 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 		["-x"] = "xhigh",
 		["-max"] = "max",
 	}
-	local effort, sole, include_diagnostics, include_clipboard =
-		"high", false, false, false
+	local effort, sole, include_diagnostics, include_clipboard, model =
+		"high", false, false, false, nil
 	query = query:gsub("^%s+", "")
 
 	-- ponytail: Parse recognized flags only at the start; move to explicit option syntax if flags need to follow the query.
@@ -218,6 +218,8 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 			effort = effort_levels[flag]
 		elseif flag == "-s" then
 			sole = true
+		elseif flag == "-sol" then
+			model = "github-copilot/gpt-6.1-sol"
 		elseif flag == "-d" then
 			include_diagnostics = true
 		elseif flag == "-c" then
@@ -275,6 +277,11 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 		.. (query:len() > max_chars and "..." or "")
 
 	local args = { "pi", "--name", session_name, "--thinking", effort }
+
+	if model then
+		table.insert(args, "--model")
+		table.insert(args, model)
+	end
 
 	if sole then
 		table.insert(args, "--append-system-prompt")
