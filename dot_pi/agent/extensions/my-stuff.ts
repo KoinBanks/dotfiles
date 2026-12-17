@@ -4,28 +4,6 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const PONYTAIL = readFileSync(new URL("./ponytail.md", import.meta.url), "utf8");
 
-export function orderCwdContextFiles<T extends { path: string }>(
-  files: T[],
-  cwd: string,
-  personalFile?: T,
-): T[] {
-  const cwdAgentsFile = resolve(cwd, "AGENTS.md");
-  const cwdPersonalFile = resolve(cwd, "PERSONAL.md");
-  // ponytail: Normalize paths without resolving symlinks; use realpathSync if Pi reports physical aliases.
-  const filtered = files.filter(
-    (file) =>
-      (basename(file.path) !== "AGENTS.md" || resolve(cwd, file.path) === cwdAgentsFile) &&
-      (!personalFile || resolve(cwd, file.path) !== cwdPersonalFile),
-  );
-
-  if (personalFile) {
-    const agentsIndex = filtered.findIndex((file) => resolve(cwd, file.path) === cwdAgentsFile);
-    filtered.splice(agentsIndex < 0 ? filtered.length : agentsIndex + 1, 0, personalFile);
-  }
-
-  return filtered;
-}
-
 export default function (pi: ExtensionAPI) {
   pi.registerCommand("exportdesktop", {
     description: "Export current session to Desktop with an optional filename (without extension)",
@@ -77,18 +55,11 @@ export default function (pi: ExtensionAPI) {
   pi.on("before_agent_start", (event, ctx) => {
     event.systemPromptOptions.sections.ponytail = PONYTAIL;
 
-    const personalPath = resolve(ctx.cwd, "PERSONAL.md");
-
-    let personalFile: { path: string; content: string } | undefined;
-
     try {
-      personalFile = { path: personalPath, content: readFileSync(personalPath, "utf8") };
-    } catch (error) {}
+      const personalPath = resolve(ctx.cwd, "PERSONAL.md");
+      const personalFile = readFileSync(personalPath, "utf8");
 
-    event.systemPromptOptions.contextFiles = orderCwdContextFiles(
-      event.systemPromptOptions.contextFiles ?? [],
-      ctx.cwd,
-      personalFile,
-    );
+      event.systemPromptOptions.sections["my-personal-instructions"] = personalFile;
+    } catch (error) {}
   });
 }
