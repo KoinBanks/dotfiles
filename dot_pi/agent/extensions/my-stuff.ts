@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
+const PONYTAIL = readFileSync(new URL("./ponytail.md", import.meta.url), "utf8");
+
 export function orderCwdContextFiles<T extends { path: string }>(
   files: T[],
   cwd: string,
@@ -67,6 +69,8 @@ export default function (pi: ExtensionAPI) {
   });
 
   pi.on("before_agent_start", (event, ctx) => {
+    event.systemPromptOptions.sections.ponytail = PONYTAIL;
+
     const personalPath = resolve(ctx.cwd, "PERSONAL.md");
 
     let personalFile: { path: string; content: string } | undefined;
