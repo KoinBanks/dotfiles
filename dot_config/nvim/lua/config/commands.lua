@@ -11,6 +11,22 @@ vim.api.nvim_create_user_command("Cppath", function()
 	print("Copied: " .. path_to_copy)
 end, {})
 
+vim.api.nvim_create_user_command("CopyDiagnostics", function()
+	local lnum = vim.api.nvim_win_get_cursor(0)[1] - 1
+	local diagnostics = vim.diagnostic.get(0, { lnum = lnum })
+	if #diagnostics == 0 then
+		vim.notify("No diagnostics on current line", vim.log.levels.INFO)
+		return
+	end
+
+	local messages = {}
+	for _, diagnostic in ipairs(diagnostics) do
+		table.insert(messages, diagnostic.message)
+	end
+	vim.fn.setreg("+", table.concat(messages, "\n"))
+	vim.notify(("Copied %d diagnostic(s)"):format(#diagnostics))
+end, {})
+
 vim.api.nvim_create_user_command("EditProjects", function()
 	vim.cmd(
 		"edit " .. vim.fn.expand("~/.local/share/nvim/project_nvim/project_history")
