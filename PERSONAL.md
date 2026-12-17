@@ -1,3 +1,3 @@
 # My dotfiles
 
-This project contains dotfiles managed by chezmoi.
+This project contains my dotfiles managed by chezmoi.
