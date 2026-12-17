@@ -3,9 +3,6 @@ return {
 	event = "BufReadPre",
 	opts = {
 		formatters = {
-			biome = {
-				require_cwd = true,
-			},
 			oxfmt = {
 				require_cwd = false,
 			},
@@ -16,8 +13,8 @@ return {
 		},
 		formatters_by_ft = {
 			lua = { "stylua" },
-			javascript = { "oxfmt", "biome" },
-			typescript = { "oxfmt", "biome" },
+			javascript = { "oxfmt" },
+			typescript = { "oxfmt" },
 			json = { "oxfmt", "prettierd" },
 			jsonc = { "oxfmt", "prettierd" },
 			markdown = { "oxfmt", "prettierd" },
@@ -25,7 +22,7 @@ return {
 			css = { "oxfmt", "prettierd" },
 			scss = { "oxfmt", "prettierd" },
 			yaml = { "oxfmt", "prettierd" },
-			vue = { "oxfmt", "biome" },
+			vue = { "oxfmt" },
 		},
 	},
 	keys = {
