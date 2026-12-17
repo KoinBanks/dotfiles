@@ -290,6 +290,7 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 			"Work solely on the mentioned lines, do not read additional context."
 		)
 	end
+
 	table.insert(args, prompt)
 
 	Snacks.terminal(args, {
