@@ -28,9 +28,15 @@ export function orderCwdContextFiles<T extends { path: string }>(
 
 export default function (pi: ExtensionAPI) {
   pi.registerCommand("exportdesktop", {
-    description: "Export the current session as HTML to your Desktop",
-    handler: async (_args, ctx) => {
+    description: "Export current session to Desktop with an optional filename (without extension)",
+    handler: async (args, ctx) => {
       const sessionFile = ctx.sessionManager.getSessionFile();
+      const outputName = args.trim();
+
+      if (outputName && basename(outputName) !== outputName) {
+        ctx.ui.notify("Export filename must not include a path.", "error");
+        return;
+      }
 
       if (!sessionFile) {
         ctx.ui.notify("Cannot export an unsaved session.", "error");
@@ -47,7 +53,7 @@ export default function (pi: ExtensionAPI) {
         return;
       }
 
-      const outputPath = join(outputDir, `${basename(sessionFile, ".jsonl")}.html`);
+      const outputPath = join(outputDir, `${outputName || basename(sessionFile, ".jsonl")}.html`);
       const result = await pi.exec("pi", ["--export", sessionFile, outputPath], { cwd: ctx.cwd });
       if (result.code !== 0 || result.killed || result.truncated) {
         ctx.ui.notify(
