@@ -3,6 +3,7 @@ import { basename, join, resolve } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const PONYTAIL = readFileSync(new URL("./ponytail.md", import.meta.url), "utf8");
+const CAVEMAN = readFileSync(new URL("./caveman.md", import.meta.url), "utf8");
 
 export default function (pi: ExtensionAPI) {
   pi.registerCommand("exportdesktop", {
@@ -53,13 +54,13 @@ export default function (pi: ExtensionAPI) {
   });
 
   pi.on("before_agent_start", (event, ctx) => {
-    event.systemPromptOptions.sections.ponytail = PONYTAIL;
-
     try {
-      const personalPath = resolve(ctx.cwd, "PERSONAL.md");
-      const personalFile = readFileSync(personalPath, "utf8");
+      const personalFile = readFileSync(resolve(ctx.cwd, "PERSONAL.md"), "utf8");
 
       event.systemPromptOptions.sections["my-personal-instructions"] = personalFile;
     } catch (error) {}
+
+    event.systemPromptOptions.sections.ponytail = PONYTAIL;
+    event.systemPromptOptions.sections.caveman = CAVEMAN;
   });
 }
