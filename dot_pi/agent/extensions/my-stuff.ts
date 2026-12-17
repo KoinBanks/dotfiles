@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
@@ -54,11 +54,14 @@ export default function (pi: ExtensionAPI) {
   });
 
   pi.on("before_agent_start", (event, ctx) => {
-    try {
-      const personalFile = readFileSync(resolve(ctx.cwd, "PERSONAL.md"), "utf8");
+    const personalPath = resolve(ctx.cwd, "PERSONAL.md");
 
-      event.systemPromptOptions.sections["my-personal-instructions"] = personalFile;
-    } catch (error) {}
+    if (existsSync(personalPath)) {
+      event.systemPromptOptions.sections["my-personal-instructions"] = readFileSync(
+        personalPath,
+        "utf8",
+      );
+    }
 
     event.systemPromptOptions.sections.ponytail = PONYTAIL;
     event.systemPromptOptions.sections.caveman = CAVEMAN;
