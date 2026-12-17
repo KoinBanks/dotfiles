@@ -7,7 +7,7 @@ return {
 				require_cwd = true,
 			},
 			oxfmt = {
-				require_cwd = true,
+				require_cwd = false,
 			},
 			injected = { options = { ignore_errors = true } },
 		},
