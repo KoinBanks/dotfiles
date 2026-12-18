@@ -1,0 +1,7 @@
+-- maki.pack.add({
+-- 	"https://github.com/example/maki-goal",
+-- 	{
+-- 		src = "https://github.com/example/maki-review",
+-- 		version = "v1.2.0",
+-- 	},
+-- })
