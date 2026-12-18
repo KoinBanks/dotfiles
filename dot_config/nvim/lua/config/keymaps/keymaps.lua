@@ -10,7 +10,7 @@ vim.keymap.set(
 -- Paste without overwriting the default register
 vim.keymap.set("v", "p", '"_dP')
 
-vim.keymap.set("v", "<C-a>", ":SendToPi ", { desc = "Send selection to Pi" })
+vim.keymap.set("v", "<C-a>", ":SendToMaki ", { desc = "Send selection to Pi" })
 
 vim.keymap.set("n", "<leader>aa", function()
 	Snacks.terminal({ "pi" }, {
