@@ -219,7 +219,8 @@ local function send_to_agent(opts, agent)
 		elseif flag == "-s" then
 			sole = true
 		elseif flag == "-sol" then
-			model = "github-copilot/gpt-6.1-sol"
+			model = agent == "pi" and "github-copilot/gpt-6.1-sol"
+				or "copilot/gpt-6.1-sol"
 		elseif flag == "-d" then
 			include_diagnostics = true
 		elseif flag == "-c" then
@@ -283,7 +284,7 @@ local function send_to_agent(opts, agent)
 		args = { "maki" }
 	end
 
-	if agent == "pi" and model then
+	if model then
 		table.insert(args, "--model")
 		table.insert(args, model)
 	end
