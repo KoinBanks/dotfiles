@@ -13,7 +13,7 @@ vim.keymap.set("v", "p", '"_dP')
 vim.keymap.set("v", "<C-a>", ":SendToMaki ", { desc = "Send selection to Pi" })
 
 vim.keymap.set("n", "<leader>aa", function()
-	Snacks.terminal({ "pi" }, {
+	Snacks.terminal({ "maki" }, {
 		cwd = vim.fn.getcwd(),
 		auto_close = true,
 		win = { position = "right" },
@@ -21,7 +21,7 @@ vim.keymap.set("n", "<leader>aa", function()
 end, { desc = "Open Pi" })
 
 vim.keymap.set("n", "<leader>ac", function()
-	Snacks.terminal({ "pi", "-c" }, {
+	Snacks.terminal({ "maki", "-c" }, {
 		cwd = vim.fn.getcwd(),
 		auto_close = true,
 		win = { position = "right" },
