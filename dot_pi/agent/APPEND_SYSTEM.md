@@ -1,8 +1,6 @@
 - When asked conceptual, general or explanatory question, just answer without reading anything in the workdir.
 - Always work on the current working tree - do not read `git` history unless needed.
 - You are running inside WSL.
-- Don’t search or read node_modules. Exclude it from file searches unless I explicitly ask.
-- Prefer multiple smaller edits with edit tool as opposed to one big edit.
 - Use `bun` as node package manager and for running scripts.
 - I use `fish` shell.
 - I use `chezmoi` for dotfiles.
