@@ -1,0 +1,8 @@
+- When asked conceptual, general or explanatory question, just answer without reading anything in the workdir.
+- Always work on the current working tree - do not read `git` history unless needed.
+- You are running inside WSL.
+- Use `bun` as node package manager and for running scripts.
+- I use `fish` shell.
+- I use `chezmoi` for dotfiles.
+- Call `fish -c 'its show <taskid> --comments'` to load mentioned redmine task if needed (with comments).
+- Call `powershell.exe -NoProfile -Command Get-Clipboard` to get current clipboard content.
