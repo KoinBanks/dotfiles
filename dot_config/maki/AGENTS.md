@@ -1,5 +1,5 @@
 - When asked conceptual, general or explanatory question, just answer without reading anything in the workdir.
-- You are running inside WSL.
+- You are running inside WSL (debian-like distro).
 - Use `bun` as node package manager and for running scripts.
 - I use `fish` shell.
 - I use `chezmoi` for dotfiles.
