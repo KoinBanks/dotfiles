@@ -16,6 +16,8 @@ function updateshit
     pi update; or return
     pi update --extensions; or return
 
+		maki update; or return
+
     if status is-interactive
         sudo apt update; or return
         sudo apt upgrade -y; or return
