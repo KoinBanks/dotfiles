@@ -1,5 +1,6 @@
 maki.setup({
 	always_yolo = true,
+	always_thinking = "high",
 	ui = {
 		splash_animation = true,
 		mouse_scroll_lines = 5,
