@@ -211,7 +211,6 @@ local function send_to_agent(opts, agent)
 		"high", false, false, false, nil
 	query = query:gsub("^%s+", "")
 
-	-- ponytail: Parse recognized flags only at the start; move to explicit option syntax if flags need to follow the query.
 	while true do
 		local flag, rest = query:match("^(%S+)%s*(.*)$")
 		if effort_levels[flag] then
@@ -228,6 +227,7 @@ local function send_to_agent(opts, agent)
 		else
 			break
 		end
+
 		query = rest
 	end
 
