@@ -198,7 +198,7 @@ vim.api.nvim_create_user_command("PickChezmoi", function()
 	end)
 end, {})
 
-vim.api.nvim_create_user_command("SendToPi", function(opts)
+local function send_to_agent(opts, agent)
 	local query = opts.args
 	local effort_levels = {
 		["-l"] = "low",
@@ -231,7 +231,7 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 	end
 
 	if query == "" then
-		vim.notify("SendToPi requires a query", vim.log.levels.ERROR)
+		vim.notify(agent .. " requires a query", vim.log.levels.ERROR)
 		return
 	end
 
@@ -276,19 +276,29 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 	local session_name = query:sub(1, max_chars)
 		.. (query:len() > max_chars and "..." or "")
 
-	local args = { "pi", "--name", session_name, "--thinking", effort }
+	local args
+	if agent == "pi" then
+		args = { "pi", "--name", session_name, "--thinking", effort }
+	else
+		args = { "maki" }
+	end
 
-	if model then
+	if agent == "pi" and model then
 		table.insert(args, "--model")
 		table.insert(args, model)
 	end
 
 	if sole then
-		table.insert(args, "--append-system-prompt")
-		table.insert(
-			args,
-			"Work solely on the mentioned lines, do not read additional context."
-		)
+		if agent == "pi" then
+			table.insert(args, "--append-system-prompt")
+			table.insert(
+				args,
+				"Work solely on the mentioned lines, do not read additional context."
+			)
+		else
+			prompt = "Work solely on the mentioned lines, do not read additional context.\n\n"
+				.. prompt
+		end
 	end
 
 	table.insert(args, prompt)
@@ -298,8 +308,20 @@ vim.api.nvim_create_user_command("SendToPi", function(opts)
 		auto_close = true,
 		win = { position = "right" },
 	})
+end
+
+vim.api.nvim_create_user_command("SendToPi", function(opts)
+	send_to_agent(opts, "pi")
 end, {
 	nargs = "+",
 	range = true,
 	desc = "Send selected context to pi",
+})
+
+vim.api.nvim_create_user_command("SendToMaki", function(opts)
+	send_to_agent(opts, "maki")
+end, {
+	nargs = "+",
+	range = true,
+	desc = "Send selected context to maki",
 })
