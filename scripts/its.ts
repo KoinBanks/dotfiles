@@ -29,13 +29,16 @@ function usage(message: string): never {
 async function getIssue(id: string): Promise<{ output: string; taskId: string; exitCode: number }> {
   const result = run("redmine", ["issues", "get", id]);
   const output = new TextDecoder().decode(result.stdout);
-  const taskId = output.match(/^Description:  Zadanie a komunikácia v nadúlohe #([0-9]+)/m)?.[1] ?? "";
+  const taskId =
+    output.match(/^Description:  Zadanie a komunikácia v nadúlohe #([0-9]+)/m)?.[1] ?? "";
   return { output, taskId, exitCode: result.exitCode };
 }
 
 switch (args[0]) {
   case "list":
-    process.exit(await runInherited("redmine", ["issues", "list", "--assignee", "me", "--status", "open"]));
+    process.exit(
+      await runInherited("redmine", ["issues", "list", "--assignee", "me", "--status", "open"]),
+    );
     break;
   case "get": {
     if (!args[1]) usage("Usage: its get <id> [--id]");
@@ -89,7 +92,9 @@ switch (args[0]) {
     break;
   }
   case "browse":
-    process.exit(await runInherited("redmine", ["issues", "browse", "--assignee", "me", "--status", "open"]));
+    process.exit(
+      await runInherited("redmine", ["issues", "browse", "--assignee", "me", "--status", "open"]),
+    );
     break;
   default:
     usage("Usage: its <list|get|show|open|browse>");
