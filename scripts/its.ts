@@ -4,6 +4,9 @@
 
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
+import type { RedmineIssue } from "./types";
+
+const $ = Bun.$;
 
 const args = yargs(hideBin(process.argv))
   .option("list", {
@@ -14,20 +17,15 @@ const args = yargs(hideBin(process.argv))
   .parseSync();
 
 if (args.list) {
-  await listMyIssues();
+  await getMyIssues();
 }
 
-async function listMyIssues() {
-  const proc = Bun.spawn(
-    ["redmine", "issues", "list", "--assignee", "me", "--status", "open", "--output", "json"],
-    {
-      stdin: "inherit",
-      stdout: "inherit",
-      stderr: "inherit",
-    },
-  );
+async function getMyIssues(): Promise<RedmineIssue[]> {
+  const res = await $`redmine issues list --assignee me --status open --output json`.text();
 
-  process.exitCode = await proc.exited;
+  console.log(res);
+
+  process.exit(0);
 }
 
 // const args = process.argv.slice(2);
