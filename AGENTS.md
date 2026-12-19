@@ -1,0 +1,1 @@
+- Directory `scripts` contains typescript source files which are run by `bun`.
