@@ -2,3 +2,4 @@
 .agents/skills
 pi-session*
 skills-lock.json
+node_modules
