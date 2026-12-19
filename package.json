@@ -2,6 +2,7 @@
   "dependencies": {},
   "devDependencies": {
     "@types/bun": "^1.5.0",
+    "@types/yargs": "^17.0.35",
     "yargs": "^18.2.1"
   }
 }
