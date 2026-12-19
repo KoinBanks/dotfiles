@@ -1,5 +1,10 @@
 if status is-interactive
-    # Commands to run in interactive sessions can go here
+    for script in ~/scripts/*.ts
+        test -f "$script"; or continue
+        set -l function_name (string replace -r '\\.ts$' '' (path basename "$script"))
+        functions -e "$function_name" 2>/dev/null
+        eval "function $function_name; bun run '$script' \$argv; end"
+    end
 end
 
 # pnpm
