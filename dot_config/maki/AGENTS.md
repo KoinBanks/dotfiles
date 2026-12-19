@@ -5,3 +5,4 @@
 - I use `chezmoi` for dotfiles.
 - Call `fish -c 'its show <taskid> --comments'` to load mentioned redmine task if needed (with comments).
 - Call `fish -c 'powershell.exe -NoProfile -Command Get-Clipboard'` to get current clipboard content.
+- Call `fish -c 'history --max=2` and ignore the `maki` command to see the latest command used (if needed as context)

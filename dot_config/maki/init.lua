@@ -1,3 +1,5 @@
+require("session_log")
+
 maki.setup({
 	always_yolo = true,
 	always_thinking = "high",
