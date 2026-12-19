@@ -13,19 +13,29 @@ const args = yargs(hideBin(process.argv))
     type: "boolean",
     description: "List open issues assigned to me",
   })
+  .version(false)
   .help()
   .parseSync();
 
 if (args.list) {
-  const x = await getMyIssues();
-
-  console.log(JSON.stringify(x, null, 2));
+  await renderMyIssues();
 }
 
 async function getMyIssues() {
   const issues = await $`redmine issues list --assignee me --status open --output json`.text();
 
   return JSON.parse(issues) as RedmineIssue[];
+}
+
+async function renderMyIssues() {
+  const issues = await getMyIssues();
+
+  console.log("Open issues assigned to me:");
+  for (const issue of issues) {
+    console.log(`- #${issue.id} ${issue.subject} (Status: ${issue.status.name})`);
+  }
+
+  process.exit(0);
 }
 
 // const args = process.argv.slice(2);
