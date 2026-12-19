@@ -1,1 +1,1 @@
-- Directory `scripts` contains typescript source files which are run by `bun`.
+- Directory `scripts` contains typescript source files which are run by `bun`. These are converted into `fish` shell functions automatically in `config.fish`.
