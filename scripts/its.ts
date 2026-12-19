@@ -17,15 +17,15 @@ const args = yargs(hideBin(process.argv))
   .parseSync();
 
 if (args.list) {
-  await getMyIssues();
+  const x = await getMyIssues();
+
+  console.log(JSON.stringify(x, null, 2));
 }
 
-async function getMyIssues(): Promise<RedmineIssue[]> {
-  const res = await $`redmine issues list --assignee me --status open --output json`.text();
+async function getMyIssues() {
+  const issues = await $`redmine issues list --assignee me --status open --output json`.text();
 
-  console.log(res);
-
-  process.exit(0);
+  return JSON.parse(issues) as RedmineIssue[];
 }
 
 // const args = process.argv.slice(2);
