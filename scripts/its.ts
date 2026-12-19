@@ -1,6 +1,6 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { homedir } from "node:os";
-import { join } from "node:path";
+// import { mkdir, readFile, writeFile } from "node:fs/promises";
+// import { homedir } from "node:os";
+// import { join } from "node:path";
 
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
