@@ -7,8 +7,8 @@ import pc from "picocolors";
 
 const helpContext = `
 Examples:
-  its issue 123
-  its --json issue 123
+  its issue 56919
+  its --json issue 56919
   its list
   its --json list --status '*'
   its download 456
@@ -17,13 +17,9 @@ Agent workflow:
   1. Read issue to get description, comments/history, and attachment metadata.
   2. Download each relevant attachment by its attachment ID; JSON output gives its local path.
   3. Inspect downloaded files before acting on issue details.
-  4. Log time only when requested, with an issue ID and positive hours.
 
 Output:
-  Human mode is default. Add --json for machine-readable JSON on stdout.
-  JSON issue/list/time output is Redmine CLI JSON. JSON download output is
-  {"id": 456, "filename": "error.png", "path": "/tmp/its-.../error.png"}.
-  Human issue/list/time output uses Redmine CLI's human-readable format.
+  Human mode is default. Agents should always use --json for machine-readable JSON on stdout.
 
 Requirements and safety:
   The list command defaults to open issues assigned to the current user; use
