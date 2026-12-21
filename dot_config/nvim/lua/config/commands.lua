@@ -204,11 +204,11 @@ local function send_to_agent(opts, agent)
 	local isMaki = agent == "maki"
 	local query = opts.args
 	local effort_levels = {
-		["-l"] = "low",
-		["-m"] = "medium",
-		["-h"] = "high",
-		["-x"] = "xhigh",
-		["-max"] = "max",
+		["-el"] = "low",
+		["-em"] = "medium",
+		["-eh"] = "high",
+		["-ex"] = "xhigh",
+		["-emax"] = "max",
 	}
 	local effort, sole, include_diagnostics, include_clipboard, model =
 		"high", false, false, false, nil
