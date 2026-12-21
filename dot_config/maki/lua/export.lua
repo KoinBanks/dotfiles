@@ -1,3 +1,5 @@
+---@diagnostic disable: undefined-global
+
 local function trim(value)
 	return (value:gsub("^%s+", ""):gsub("%s+$", ""))
 end
