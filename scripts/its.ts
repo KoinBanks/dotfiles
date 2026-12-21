@@ -1,27 +1,50 @@
-// import { mkdir, readFile, writeFile } from "node:fs/promises";
-// import { homedir } from "node:os";
-// import { join } from "node:path";
-
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
 const $ = Bun.$;
 
-const args = yargs(hideBin(process.argv))
-  .option("list", {
-    type: "boolean",
-    description: "List open issues assigned to me",
-  })
-  .version(false)
-  .help()
-  .parseSync();
+async function main() {
+  const args = yargs(hideBin(process.argv))
+    .option("list", {
+      type: "boolean",
+      description: "List open issues assigned to me",
+    })
+    .option("get", {
+      type: "number",
+      description: "Get details of a specific issue by ID",
+    })
+    .option("show", {
+      type: "number",
+      description: "Show details of a specific issue by ID",
+    })
+    .version(false)
+    .help()
+    .parseSync();
 
-if (args.list) {
-  await renderMyIssues();
+  if (args.list) {
+    await listMyIssues();
+  }
+
+  if (args.show !== undefined) {
+    await showIssue(args.show);
+  }
+
+  if (args.get !== undefined) {
+    const issue = await getIssue(args.get);
+    console.log(toJSON(issue));
+    process.exit(0);
+  }
 }
 
-async function getIssue(id: string) {
-  const issueJson = await $`redmine issues get ${id} --output json`.text();
+await main().catch((error) => {
+  console.error("Error:", error);
+  process.exit(1);
+});
+
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+async function getIssue(id: number) {
+  const issueJson = await $`redmine issues get ${id} --attachments --output json`.text();
 
   return JSON.parse(issueJson) as Redmine.FullIssue;
 }
@@ -32,7 +55,14 @@ async function getMyIssues() {
   return JSON.parse(issues) as Redmine.Issue[];
 }
 
-async function renderMyIssues() {
+async function showIssue(id: number) {
+  const issue = await getIssue(id);
+
+  console.log(toJSON(issue));
+  process.exit(0);
+}
+
+async function listMyIssues() {
   const issues = await getMyIssues();
 
   console.log("Open issues assigned to me:");
@@ -41,6 +71,10 @@ async function renderMyIssues() {
   }
 
   process.exit(0);
+}
+
+function toJSON(value: unknown): string {
+  return JSON.stringify(value, null, 2);
 }
 
 // const args = process.argv.slice(2);
