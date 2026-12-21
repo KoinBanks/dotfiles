@@ -4,7 +4,7 @@
 - Use `bun` as node package manager and for running scripts.
 - I use `fish` shell.
 - I use `chezmoi` for dotfiles.
-- Call `fish -c 'its show <taskid> --comments'` to load mentioned redmine task if needed (with comments).
+- Call `fish -c 'its --help` when asked about a task. It will tell you the script options.
 - Call `fish -c 'powershell.exe -NoProfile -Command Get-Clipboard'` to get current clipboard content.
 - Call `fish -c 'history --max=2` and ignore the `maki` command to see the latest command used (if needed as context)
 
