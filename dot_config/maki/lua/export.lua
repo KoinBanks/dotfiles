@@ -50,6 +50,7 @@ local function desktop_dir()
 	end
 
 	local home = maki.uv.os_homedir()
+
 	if home then
 		return maki.fs.joinpath(home, "Desktop")
 	end
