@@ -199,6 +199,7 @@ vim.api.nvim_create_user_command("PickChezmoi", function()
 end, {})
 
 local function send_to_agent(opts, agent)
+	;local isMaki = agent == "maki"
 	local query = opts.args
 	local effort_levels = {
 		["-l"] = "low",
@@ -217,9 +218,9 @@ local function send_to_agent(opts, agent)
 			effort = effort_levels[flag]
 		elseif flag == "-s" then
 			sole = true
-		elseif flag == "-sol" then
-			model = agent == "pi" and "github-copilot/gpt-6.1-sol"
-				or "copilot/gpt-6.1-sol"
+		elseif flag == "-p" then
+			model = agent == "pi" and "github-copilot/gemini-helium"
+				or "copilot/gemini-helium"
 		elseif flag == "-d" then
 			include_diagnostics = true
 		elseif flag == "-c" then
