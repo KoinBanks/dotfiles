@@ -199,7 +199,7 @@ vim.api.nvim_create_user_command("PickChezmoi", function()
 end, {})
 
 local function send_to_agent(opts, agent)
-	;local isMaki = agent == "maki"
+	local isMaki = agent == "maki"
 	local query = opts.args
 	local effort_levels = {
 		["-l"] = "low",
