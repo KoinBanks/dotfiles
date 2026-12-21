@@ -88,18 +88,18 @@ local function export_session(destination_dir, args)
 	maki.ui.flash("Exported to " .. path)
 end
 
-maki.api.register_command({
-	name = "/export",
-	description = "Export the focused session as JSON to the current directory",
-	nargs = "?",
-	handler = function(opts)
-		local cwd = maki.uv.cwd()
-		export_session(cwd, opts.args)
-	end,
-})
+-- maki.api.register_command({
+-- 	name = "/export",
+-- 	description = "Export the focused session as JSON to the current directory",
+-- 	nargs = "?",
+-- 	handler = function(opts)
+-- 		local cwd = maki.uv.cwd()
+-- 		export_session(cwd, opts.args)
+-- 	end,
+-- })
 
 maki.api.register_command({
-	name = "/exportdesktop",
+	name = "/export",
 	description = "Export the focused session as JSON to the Windows Desktop",
 	nargs = "?",
 	handler = function(opts)
