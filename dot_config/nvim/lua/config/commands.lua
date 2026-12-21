@@ -201,8 +201,9 @@ end, {})
 ---@param opts any
 ---@param agent 'pi' | 'maki'
 local function send_to_agent(opts, agent)
-	local isMaki = agent == "maki"
 	local query = opts.args
+	local isMaki = agent == "maki"
+
 	local effort_levels = {
 		["-el"] = "low",
 		["-em"] = "medium",
@@ -221,8 +222,8 @@ local function send_to_agent(opts, agent)
 		elseif flag == "-s" then
 			sole = true
 		elseif flag == "-p" then
-			model = agent == "pi" and "github-copilot/gemini-helium"
-				or "copilot/gemini-helium"
+			model = isMaki and "copilot/gemini-helium"
+				or "github-copilot/gemini-helium"
 		elseif flag == "-d" then
 			include_diagnostics = true
 		elseif flag == "-c" then
