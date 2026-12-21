@@ -3,15 +3,15 @@ import { tmpdir } from "node:os";
 import { mkdtemp, rm } from "node:fs/promises";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
+import pc from "picocolors";
 
 const helpContext = `
 Examples:
-  bun scripts/its.ts issue 123
-  bun scripts/its.ts --json issue 123
-  bun scripts/its.ts list
-  bun scripts/its.ts --json list --status '*'
-  bun scripts/its.ts download 456
-  bun scripts/its.ts --json time 123 --hours 1.5 --activity Development --comment 'Fixed the bug'
+  its issue 123
+  its --json issue 123
+  its list
+  its --json list --status '*'
+  its download 456
 
 Agent workflow:
   1. Read issue to get description, comments/history, and attachment metadata.
@@ -26,20 +26,17 @@ Output:
   Human issue/list/time output uses Redmine CLI's human-readable format.
 
 Requirements and safety:
-  The Redmine CLI must be installed and authenticated with redmine auth login.
-  This script delegates requests to redmine; it never accepts or exposes API keys.
-  Read failures from stderr and stop on non-zero exit; do not retry writes blindly.
   The list command defaults to open issues assigned to the current user; use
   --status '*' to include every status. It fetches all matching issues.
   Download never overwrites an existing file and stores each file in a unique
-  directory under /tmp. Time is a server-side write; verify issue and hours first.
+  directory under /tmp. Agent must never use 'time' subcommand.
 `;
 
 let action: (() => Promise<void>) | undefined;
 
 const cli = yargs(hideBin(process.argv))
   .scriptName("its")
-  .usage("Usage: bun scripts/its.ts [--json] <command>")
+  .usage("Usage: its [--json] <command>")
   .option("json", {
     type: "boolean",
     default: false,
@@ -146,7 +143,7 @@ await cli.parseSync();
 
 if (action) {
   await action().catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : error);
+    console.error(pc.red(error instanceof Error ? error.message : String(error)));
     process.exitCode = 1;
   });
 }
@@ -168,7 +165,7 @@ async function runRedmine(args: string[]): Promise<string | undefined> {
 
 async function printRedmine(args: string[], json: boolean): Promise<void> {
   const output = await runRedmine(json ? [...args, "--output", "json"] : args);
-  if (output !== undefined) process.stdout.write(output);
+  if (output !== undefined) process.stdout.write(json ? output : pc.cyan(output));
 }
 
 async function showIssue(id: number, json: boolean): Promise<void> {
@@ -232,7 +229,7 @@ async function downloadAttachment(id: number, json: boolean): Promise<void> {
   if (json) {
     console.log(JSON.stringify(output, null, 2));
   } else {
-    console.log(`Downloaded attachment #${id} (${filename})\n${path}`);
+    console.log(`${pc.green(`Downloaded attachment #${id}`)} (${filename})\n${pc.dim(path)}`);
   }
 }
 
