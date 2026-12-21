@@ -139,7 +139,7 @@ interface TimeArgs {
   json: boolean;
 }
 
-await cli.parseSync();
+cli.parseSync();
 
 if (action) {
   await action().catch((error: unknown) => {
