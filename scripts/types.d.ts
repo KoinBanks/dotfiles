@@ -40,6 +40,7 @@ namespace Redmine {
     spent_hours: number;
     total_spent_hours: number;
     custom_fields: unknown[];
+    attachments?: Attachment[];
   }
 
   interface FullIssue extends Issue {
@@ -51,5 +52,21 @@ namespace Redmine {
     name: string;
     value: any;
     multiple?: boolean;
+  }
+
+  export interface Attachment {
+    id: number;
+    filename: string;
+    filesize: number;
+    content_type: string;
+    description: string;
+    content_url: string;
+    author: Author;
+    created_on: string;
+  }
+
+  interface Author {
+    id: number;
+    name: string;
   }
 }
