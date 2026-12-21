@@ -198,6 +198,8 @@ vim.api.nvim_create_user_command("PickChezmoi", function()
 	end)
 end, {})
 
+---@param opts any
+---@param agent 'pi' | 'maki'
 local function send_to_agent(opts, agent)
 	local isMaki = agent == "maki"
 	local query = opts.args
