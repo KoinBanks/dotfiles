@@ -4,7 +4,6 @@
 
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
-import type { RedmineIssue } from "./types";
 
 const $ = Bun.$;
 
@@ -21,10 +20,16 @@ if (args.list) {
   await renderMyIssues();
 }
 
+async function getIssue(id: string) {
+  const issueJson = await $`redmine issues get ${id} --output json`.text();
+
+  return JSON.parse(issueJson) as Redmine.FullIssue;
+}
+
 async function getMyIssues() {
   const issues = await $`redmine issues list --assignee me --status open --output json`.text();
 
-  return JSON.parse(issues) as RedmineIssue[];
+  return JSON.parse(issues) as Redmine.Issue[];
 }
 
 async function renderMyIssues() {
