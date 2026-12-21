@@ -10,7 +10,8 @@ maki.setup({
 		theme = "gruvbox",
 	},
 	provider = {
-		default_model = "copilot/gpt-6-luna",
+		default_model = "copilot/mai-code-2-flash",
 		allowed_models = { "copilot/*" },
+		excluded_models = { "copilot/gpt*", "copilot/claude*" },
 	},
 })
