@@ -8,7 +8,6 @@ maki.setup({
 		theme = "gruvbox",
 	},
 	provider = {
-		-- default_model = "copilot/gpt-6-luna",
 		allowed_models = { "openai/*" },
 	},
 })
