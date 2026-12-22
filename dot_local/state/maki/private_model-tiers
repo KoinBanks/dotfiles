@@ -1,0 +1,5 @@
+{
+  "weak": "openai/gpt-6-luna",
+  "medium": "openai/gpt-6.2-sol",
+  "strong": "openai/gpt-6.3-astra"
+}
