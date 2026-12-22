@@ -1,4 +1,7 @@
 [permissions]
+net = true
+net_hosts = ['api.meta.ai']
+env = true
 fs_read = true
 fs_write = true
 session_read = true
