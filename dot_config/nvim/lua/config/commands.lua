@@ -199,35 +199,39 @@ vim.api.nvim_create_user_command("PickChezmoi", function()
 end, {})
 
 ---@param opts any
----@param agent 'pi' | 'maki'
+---@param agent 'maki' | 'codex'
 local function send_to_agent(opts, agent)
 	local query = opts.args
-	local isMaki = agent == "maki"
+	local sole, include_diagnostics, include_clipboard, model, effort =
+		false, false, false, "openai/gpt-6-luna", "medium"
 
-	local effort_levels = {
-		["-el"] = "low",
-		["-em"] = "medium",
-		["-eh"] = "high",
-		["-ex"] = "xhigh",
-		["-emax"] = "max",
-	}
-	local effort, sole, include_diagnostics, include_clipboard, model =
-		"high", false, false, false, nil
+	if agent == "codex" then
+		model = nil
+	end
+
 	query = query:gsub("^%s+", "")
 
 	while true do
 		local flag, rest = query:match("^(%S+)%s*(.*)$")
-		if effort_levels[flag] then
-			effort = effort_levels[flag]
-		elseif flag == "-s" then
+		if flag == "-s" then
 			sole = true
 		elseif flag == "-p" then
-			model = isMaki and "copilot/gemini-helium"
-				or "github-copilot/gemini-helium"
+			model = "openai/gpt-6.3-astra"
+			effort = "low"
 		elseif flag == "-d" then
 			include_diagnostics = true
 		elseif flag == "-c" then
 			include_clipboard = true
+		elseif flag == "-el" then
+			effort = "low"
+		elseif flag == "-em" then
+			effort = "medium"
+		elseif flag == "-eh" then
+			effort = "high"
+		elseif flag == "-ex" then
+			effort = "xhigh"
+		elseif flag == "-emax" then
+			effort = "max"
 		else
 			break
 		end
@@ -277,33 +281,25 @@ local function send_to_agent(opts, agent)
 			.. diagnostics
 	end
 
-	local max_chars = 30
-	local session_name = query:sub(1, max_chars)
-		.. (query:len() > max_chars and "..." or "")
-
-	local args
-	if agent == "pi" then
-		args = { "pi", "--name", session_name, "--thinking", effort }
-	else
-		args = { "maki" }
-	end
+	local args = { agent }
 
 	if model then
 		table.insert(args, "--model")
 		table.insert(args, model)
 	end
 
+	if agent == "codex" then
+		table.insert(args, "-c")
+		table.insert(args, "model_reasoning_effort=" .. effort)
+		table.insert(args, "--yolo")
+	else
+		table.insert(args, "--effort")
+		table.insert(args, effort)
+	end
+
 	if sole then
-		if agent == "pi" then
-			table.insert(args, "--append-system-prompt")
-			table.insert(
-				args,
-				"Work solely on the mentioned lines, do not read additional context."
-			)
-		else
-			prompt = "Work solely on the mentioned lines, do not read additional context.\n\n"
-				.. prompt
-		end
+		prompt = "Work solely on the mentioned lines, do not read additional context.\n\n"
+			.. prompt
 	end
 
 	table.insert(args, prompt)
@@ -315,18 +311,18 @@ local function send_to_agent(opts, agent)
 	})
 end
 
-vim.api.nvim_create_user_command("SendToPi", function(opts)
-	send_to_agent(opts, "pi")
-end, {
-	nargs = "+",
-	range = true,
-	desc = "Send selected context to pi",
-})
-
 vim.api.nvim_create_user_command("SendToMaki", function(opts)
 	send_to_agent(opts, "maki")
 end, {
 	nargs = "+",
 	range = true,
 	desc = "Send selected context to maki",
+})
+
+vim.api.nvim_create_user_command("SendToCodex", function(opts)
+	send_to_agent(opts, "codex")
+end, {
+	nargs = "+",
+	range = true,
+	desc = "Send selected context to Codex",
 })

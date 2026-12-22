@@ -1,6 +1,6 @@
 maki.setup({
 	always_yolo = true,
-	always_thinking = "high",
+	always_thinking = "adaptive",
 	ui = {
 		thinking_lines = 10,
 		splash_animation = true,
