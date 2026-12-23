@@ -41,7 +41,7 @@ maki.provider.register({
 	},
 })
 
-local allowed = { off = true, minimal = true, low = true }
+local allowed = { low = true }
 
 maki.api.create_autocmd({ "ModelChanged", "SessionFocusChanged" }, {
 	callback = function()
