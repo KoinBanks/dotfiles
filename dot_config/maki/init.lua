@@ -27,7 +27,6 @@ maki.provider.register({
 	models = {
 		{
 			prefixes = { "muse-ember" },
-			tier = "strong",
 			context_window = 1048576,
 			max_output_tokens = 524288,
 			requires_thinking = true,
@@ -40,17 +39,6 @@ maki.provider.register({
 			},
 		},
 	},
-	-- list_models = function(ctx)
-	-- 	local body, err = ctx.get_json(MODELS_PATH)
-	-- 	if err then
-	-- 		return nil, err
-	-- 	end
-	-- 	local models = {}
-	-- 	for _, m in ipairs(body.data or {}) do
-	-- 		table.insert(models, { id = m.id, context_window = m.context_length, tier = "strong" })
-	-- 	end
-	-- 	return models
-	-- end,
 })
 
 local allowed = { off = true, minimal = true, low = true }
