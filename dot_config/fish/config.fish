@@ -9,6 +9,7 @@ end
 # pnpm end
 
 for script in ~/scripts/*.ts
+		string match -q '*.d.ts' "$script"; and continue
 		test -f "$script"; or continue
 		set -l function_name (string replace -r '\\.ts$' '' (path basename "$script"))
 		functions -e "$function_name" 2>/dev/null
