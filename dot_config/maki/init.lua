@@ -41,19 +41,20 @@ maki.provider.register({
 	},
 })
 
-local allowed = { low = true }
+local forced_levels = {
+	["openai/gpt-6.3-astra"] = "low",
+	["meta/muse-ember-1.1"] = "max",
+}
 
 maki.api.create_autocmd({ "ModelChanged", "SessionFocusChanged" }, {
 	callback = function()
 		local model, err = maki.model.get()
-		if err then
-			return maki.log.warn(err)
-		end
-		if model.spec == "openai/gpt-6.3-astra" and not allowed[model.thinking] then
-			local _, set_err = maki.model.set({ thinking = "low" })
-			if set_err then
-				maki.log.warn(set_err)
-			end
+
+		local model_id = model.spec
+
+		if forced_levels[model_id] then
+			maki.notify("Forcing thinking level to " .. forced_levels[model_id] .. " for model " .. model_id)
+			model.set({ thinking = forced_levels[model_id] })
 		end
 	end,
 })
