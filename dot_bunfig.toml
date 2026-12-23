@@ -1,2 +1,5 @@
 [install]
 auto = "auto"
+
+[install.lockfile]
+save = true
