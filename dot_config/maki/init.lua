@@ -17,9 +17,6 @@ maki.setup({
 	},
 })
 
-require("session_log")
-require("export")
-
 maki.provider.register({
 	slug = "meta",
 	display_name = "Meta AI",
@@ -42,3 +39,6 @@ maki.provider.register({
 		},
 	},
 })
+
+require("session_log")
+require("export")
