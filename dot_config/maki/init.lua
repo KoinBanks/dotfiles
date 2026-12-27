@@ -12,6 +12,7 @@ maki.setup({
 		allowed_models = { "openai/gpt-6*", "meta/muse-ember-1.1" },
 		models = {
 			["openai/gpt-6.3-astra"] = { thinking = "low" },
+			["openai/gpt-6.2-sol"] = { thinking = "medium" },
 			["meta/muse-ember-1.1"] = { thinking = "max" },
 		},
 	},
