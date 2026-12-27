@@ -10,13 +10,15 @@ maki.setup({
 	provider = {
 		default_model = "openai/gpt-6-luna",
 		allowed_models = { "openai/gpt-6*", "meta/muse-ember-1.1" },
+		models = {
+			["openai/gpt-6.3-astra"] = { thinking = "low" },
+			["meta/muse-ember-1.1"] = { thinking = "max" },
+		},
 	},
 })
 
 require("session_log")
 require("export")
-
--- Text, image, video, audio, and PDF
 
 maki.provider.register({
 	slug = "meta",
@@ -39,22 +41,4 @@ maki.provider.register({
 			},
 		},
 	},
-})
-
-local forced_levels = {
-	["openai/gpt-6.3-astra"] = "low",
-	["meta/muse-ember-1.1"] = "max",
-}
-
-maki.api.create_autocmd({ "ModelChanged", "SessionFocusChanged" }, {
-	callback = function()
-		local model, err = maki.model.get()
-
-		local model_id = model.spec
-
-		if forced_levels[model_id] then
-			maki.notify("Forcing thinking level to " .. forced_levels[model_id] .. " for model " .. model_id)
-			model.set({ thinking = forced_levels[model_id] })
-		end
-	end,
 })
