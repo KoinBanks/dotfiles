@@ -1,12 +1,16 @@
 sandbox_mode = "danger-full-access"
 approval_policy = "never"
 model = "gpt-6-luna"
-model_reasoning_effort = "medium"
+model_reasoning_effort = "high"
 [tui]
 screen_reader_detection_done = true
+theme = "gruvbox-dark"
 
 [projects."/home/iFarmGolems/.local/share/chezmoi"]
 trust_level = "trusted"
 
 [projects."/home/iFarmGolems/develop/repos/mis/sw/ims/ims4"]
+trust_level = "trusted"
+
+[projects."/home/patrik/develop/repos/mis/sw/ims/ims4"]
 trust_level = "trusted"
