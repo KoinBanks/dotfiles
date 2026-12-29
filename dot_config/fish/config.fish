@@ -13,6 +13,8 @@ for script in ~/scripts/*.ts
 		test -f "$script"; or continue
 		set -l function_name (string replace -r '\\.ts$' '' (path basename "$script"))
 		functions -e "$function_name" 2>/dev/null
-		eval "function $function_name; bun run '$script' \$argv; end"
+		set -l runner 'bun run'
+		string match -q '*.notls.ts' "$script"; and set runner 'env NODE_TLS_REJECT_UNAUTHORIZED=0 bun run'
+		eval "function $function_name; $runner '$script' \$argv; end"
 end
 
