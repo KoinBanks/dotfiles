@@ -9,6 +9,7 @@ import { hideBin } from "yargs/helpers";
 const certDir = join(homedir(), ".config/ims-proxy");
 const certPath = join(certDir, "cert.pem");
 const keyPath = join(certDir, "key.pem");
+
 const args = yargs(hideBin(process.argv))
   .option("origin", { type: "string", describe: "Upstream origin URL" })
   .option("generate-cert", {
@@ -27,6 +28,11 @@ const args = yargs(hideBin(process.argv))
   .parseSync();
 
 if (args.generateCert) {
+  if (existsSync(certPath) || existsSync(keyPath)) {
+    console.error(`TLS certificate and key already exist at ${certPath} and ${keyPath}`);
+    process.exit(1);
+  }
+
   mkdirSync(certDir, { recursive: true });
   execFileSync(
     "openssl",
