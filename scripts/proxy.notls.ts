@@ -1,10 +1,67 @@
 import { H3, proxyRequest, serve, onResponse } from "h3";
+import { execFileSync } from "node:child_process";
+import { chmodSync, existsSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import yargs from "yargs";
+import { hideBin } from "yargs/helpers";
+
+const certDir = join(homedir(), ".config/ims-proxy");
+const certPath = join(certDir, "cert.pem");
+const keyPath = join(certDir, "key.pem");
+const args = yargs(hideBin(process.argv))
+  .option("origin", { type: "string", describe: "Upstream origin URL" })
+  .option("generate-cert", {
+    type: "boolean",
+    default: false,
+    describe: "Generate local TLS certificate and exit",
+  })
+  .check(({ origin, generateCert }) => {
+    if (!generateCert && !origin) throw new Error("--origin is required");
+    if (origin && !["http:", "https:"].includes(new URL(origin).protocol)) {
+      throw new Error("--origin must use http:// or https://");
+    }
+    return true;
+  })
+  .strict()
+  .parseSync();
+
+if (args.generateCert) {
+  mkdirSync(certDir, { recursive: true });
+  execFileSync(
+    "openssl",
+    [
+      "req",
+      "-x509",
+      "-newkey",
+      "rsa:3072",
+      "-sha256",
+      "-nodes",
+      "-days",
+      "825",
+      "-keyout",
+      keyPath,
+      "-out",
+      certPath,
+      "-subj",
+      "/CN=localhost",
+      "-addext",
+      "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:::1",
+    ],
+    { stdio: "inherit" },
+  );
+  chmodSync(keyPath, 0o600);
+  console.info(`Generated ${certPath} and ${keyPath}`);
+  process.exit(0);
+}
+
+if (!existsSync(certPath) || !existsSync(keyPath)) {
+  console.error("TLS certificate or key missing. Run with --generate-cert first.");
+  process.exit(1);
+}
 
 const WEBAPP_ROOT = join(homedir(), "develop/repos/mis/sw/ims/ims4/Web/src/main/webapp");
-
-const origin = "https://172.18.2.24";
+const origin = args.origin!;
 
 const app = new H3().all("/**", async (event) => {
   const reqUrl = new URL(event.req.url);
@@ -40,7 +97,14 @@ app.use(
   }),
 );
 
-serve(app, { port: 3000 });
+serve(app, {
+  port: 3000,
+  tls: {
+    cert: join(homedir(), ".config/ims-proxy/cert.pem"),
+    key: join(homedir(), ".config/ims-proxy/key.pem"),
+  },
+  bun: { http2: true, http3: true },
+});
 
 function toLocalFilePath(pathname: string): string | undefined {
   const alwaysForward = [
