@@ -80,7 +80,8 @@ const app = new H3().all("/**", async (event) => {
     return Bun.file(localPath);
   }
 
-  const url = new URL(origin + reqUrl.pathname + reqUrl.search);
+  const originURL = new URL(origin);
+  const url = new URL(originURL.origin + reqUrl.pathname + reqUrl.search);
 
   return proxyRequest(event, url.href);
 });
